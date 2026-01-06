@@ -1,0 +1,89 @@
+@startuml
+' Activity diagram for game rounds based on provided Mermaid flow
+|User|
+start
+:Open Main Menu;
+partition Menu {
+  :Main Menu;
+  if (Start Game?) then (yes)
+    :Open Start Story Panel;
+  else (Quit)
+    stop
+  endif
+}
+
+:Load Round 1;
+:Start Round Effect;
+
+partition "Round 1 - Bedroom" {
+  repeat
+    :Clue 1 Trigger;
+    :Display Clue UI;
+    :Exit Clue UI;
+  repeat while (Clue 1 Completed?) is (no)
+
+  repeat
+    :Clue 2 Trigger;
+    :Display Clue UI;
+    :Exit Clue UI;
+  repeat while (Clue 2 Completed?) is (no)
+
+  repeat
+    :Clue 3 Trigger;
+    :Display Clue UI;
+    :Exit Clue UI;
+  repeat while (All 3 Clues Completed?) is (no)
+}
+
+:Show Next Level Panel;
+partition NextLevel1 {
+  if (Player selects Next) then (Next)
+    :Load Round 2;
+  else (Exit)
+    :Return to Main Menu;
+    stop
+  endif
+}
+
+:Start Round Effect;
+partition "Round 2 - Study / Library" {
+  :Clue 1;
+  :Clue 1 Completed;
+  :Clue 2;
+  :Clue 2 Completed;
+  :Clue 3;
+  :All Clues Completed;
+}
+:Show Next Level Panel;
+if (Player selects Next) then (Next)
+  :Load Round 3;
+else (Exit)
+  :Return to Main Menu;
+  stop
+endif
+
+:Start Round Effect;
+partition "Round 3 - Living Room" {
+  :Clue 1;
+  :Clue 1 Done;
+  :Clue 2;
+  :Clue 2 Done;
+  :Clue 3;
+  :All Clues Completed;
+}
+:Show End Game Panel;
+if (Back to Menu) then (Back)
+  :Return to Main Menu;
+  stop
+else (Quit)
+  stop
+endif
+
+' Pause system (global)
+note right
+  Pressing ESC in any round opens
+  the Pause Menu (Continue / Exit to Menu)
+end note
+
+stop
+@enduml

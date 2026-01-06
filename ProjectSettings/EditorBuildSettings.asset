@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/StartGame.unity
+    guid: d884eda08031c1b478ffd6e6cc415776
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 20290a45fe8a05d4bb239f11ccb22295
+  - enabled: 1
+    path: Assets/Scenes/BedRoom.unity
+    guid: d0a2f0f919db92540a2462cece71b16b
+  - enabled: 1
+    path: Assets/Scenes/LibaryRoom.unity
+    guid: fffc368ce7c545240a157d1fa3ce0e97
+  - enabled: 1
+    path: Assets/Scenes/Living.unity
+    guid: e731994f3cc09e342a3fa718fb48e526
+  - enabled: 1
+    path: Assets/Scenes/EndGame.unity
+    guid: f1fe7f8375fd40d4b82407bd807368c1
+  m_configObjects: {}
